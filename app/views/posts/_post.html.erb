@@ -1,0 +1,18 @@
+<div id="<%= dom_id post %>">
+  <div>
+    <strong>Title:</strong>
+    <%= post.title %>
+  </div>
+
+  <div>
+    <strong>Body:</strong>
+    <%= post.body %>
+  </div>
+  <%# <%= image_tag(post.thumbnail, style: 'width:200px;height;200px') %> 
+    <%# 기존 코드 대신 아래 코드를 사용하세요 %>
+<% if post.thumbnail.attached? %>
+  <%= image_tag(post.thumbnail, style: 'width:200px; height:100px') %>
+  <%= link_to "view PDF", post_pdf_path(post) %>
+<% end %>
+
+</div>
